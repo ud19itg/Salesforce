@@ -1,0 +1,15 @@
+<template>
+    <template if:true={contact}>
+        <lightning-card title="Contact Details">
+            <div class="slds-p-horizontal_small">
+                <p><strong>Name:</strong> {contact.Name}</p>
+                <p><strong>Title:</strong> {contact.Title}</p>
+                <p><strong>Email:</strong> {contact.Email}</p>
+                <p><strong>Phone:</strong> {contact.Phone}</p>
+            </div>
+        </lightning-card>
+    </template>
+    <template if:true={error}>
+        <p class="slds-text-color_error">{error}</p>
+    </template>
+</template>

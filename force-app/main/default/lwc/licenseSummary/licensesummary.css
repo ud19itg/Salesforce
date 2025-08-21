@@ -1,0 +1,125 @@
+.chart {
+    max-height: 200px;
+}
+
+/* 🔹 Top Cards Row */
+.top-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;  /* spacing between Total / Used / Remaining cards */
+    margin-bottom: 22px; /* space before the Inactive card row */
+}
+
+/* 🔹 Bottom Card Centering */
+.bottom-card {
+    display: flex;
+    justify-content: center;  /* centers Inactive License card */
+    margin-bottom: 30px;
+}
+/* 🔹 Top Cards Row */
+.top-cards {
+    display: flex;
+    justify-content: space-between; /* evenly space the 3 cards */
+    gap: 36px; /* increased spacing between Total / Used / Remaining cards */
+    margin-bottom: 28px; /* more space before the Inactive card row */
+}
+
+/* 🔹 Bottom Card Centering */
+.bottom-card {
+    display: flex;
+    justify-content: flex-start; /* align left or use center if preferred */
+    padding-left: 16px; /* slight left padding for alignment */
+    margin-bottom: 30px;
+}
+
+
+/* Optional: Responsive tweak for better alignment on smaller screens */
+@media screen and (max-width: 768px) {
+    .top-cards,
+    .bottom-card {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+.usage-trend-card {
+    background-color: #f3f2f2;
+    border-radius: 0.5rem;
+}
+
+
+/* 🔹 Card Styling */
+.slds-box {
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+.slds-box:hover {
+    transform: scale(1.03);
+}
+
+/* 🔹 Highlight Used Licenses */
+.used-license-card {
+    background: linear-gradient(135deg, #ff7b7b, #ff4d4d);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 6px 14px rgba(255, 0, 0, 0.3);
+}
+
+/* 🔹 Inactive License Card */
+.inactive-license-card {
+    background: linear-gradient(135deg, #6c757d, #adb5bd);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+.inactive-license-card h3 {
+    font-size: 0.95rem;
+    font-weight: normal;
+    margin-top: 7px;
+    color: #f8f9fa;
+}
+
+
+/* 🔹 Table Styling */
+.slds-table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.slds-table th {
+    background-color: #f3f6fb;
+    font-weight: 600;
+    text-align: left;
+    padding: 14px;
+}
+.slds-table td {
+    padding: 10px 12px;
+}
+
+/* Highlight Used Licenses Column */
+.slds-table td:nth-child(3) {
+    font-weight: bold;
+    color: #e63946;
+}
+
+/* Hover Effect */
+.slds-table tbody tr:hover {
+    background-color: #f9f9f9;
+    transition: background 0.2s ease-in-out;
+}
+
+/* Tabs spacing */
+.slds-tabs_default__nav li,
+.slds-tabs_scoped__nav li {
+    margin-right: 28px;
+}
+.slds-tabs_default__link,
+.slds-tabs_scoped__link {
+    padding: 0.75rem 1.4rem;
+    border-radius: 8px;
+    transition: background 0.2s ease-in-out;
+}
+.slds-tabs_default__link:hover,
+.slds-tabs_scoped__link:hover {
+    background-color: #f4f6f9;
+}

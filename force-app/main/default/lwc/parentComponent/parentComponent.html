@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Contact List">
+        <template if:true={contacts}>
+            <ul>
+                <template for:each={contacts} for:item="contact">
+                    <li key={contact.Id}>
+                        <a href="javascript:void(0)" onclick={handleClick} data-id={contact.Id}>
+                            {contact.Name}
+                        </a>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+
+        <c-child-component contact-id={selectedContactId}></c-child-component>
+    </lightning-card>
+</template>

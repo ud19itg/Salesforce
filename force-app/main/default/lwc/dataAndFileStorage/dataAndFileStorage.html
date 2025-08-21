@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Unified Storage View" icon-name="custom:custom63">
+        <lightning-tabset>
+            
+            <!-- Data Storage Tab -->
+            <lightning-tab label="Data Storage">
+                <div class="slds-m-around_medium">
+                    <p><b>Total Data Storage:</b> {formattedDataTotalMB} MB</p>
+                    <p><b>Used Data Storage:</b> {formattedDataUsedMB} MB</p>
+                    <p><b>Remaining Data Storage:</b> {formattedDataRemainingMB} MB</p>
+                    
+                    <!-- Data Object Estimates Chart -->
+                    <canvas class="chart" lwc:dom="manual" data-id="dataChart"></canvas>
+                </div>
+            </lightning-tab>
+
+            <!-- File Storage Tab -->
+            <lightning-tab label="File Storage">
+                <div class="slds-m-around_medium">
+                    <p><b>Total File Storage:</b> {formattedFileTotalMB} MB</p>
+                    <p><b>Used File Storage:</b> {formattedFileUsedMB} MB</p>
+                    <p><b>Remaining File Storage:</b> {formattedFileRemainingMB} MB</p>
+
+                    <!-- File Types Chart -->
+                    <canvas class="chart" lwc:dom="manual" data-id="fileTypeChart"></canvas>
+
+                    <!-- Top Large Files -->
+                    <template if:true={storage.topFiles}>
+                        <h3 class="slds-text-heading_small slds-m-top_medium">Top Large Files</h3>
+                        <lightning-datatable
+                            key-field="contentVersionId"
+                            data={storage.topFiles}
+                            columns={fileColumns}
+                            hide-checkbox-column="true">
+                        </lightning-datatable>
+                    </template>
+                </div>
+            </lightning-tab>
+
+        </lightning-tabset>
+    </lightning-card>
+</template>

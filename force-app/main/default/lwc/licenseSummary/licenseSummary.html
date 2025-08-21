@@ -1,0 +1,96 @@
+<template>
+    <lightning-card title="License Summary">
+
+        <!-- 🔹 Top Row: Total / Used / Remaining -->
+        <div class="slds-grid slds-wrap slds-m-around_medium top-cards">
+            <!-- Total Licenses -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <div class="slds-box slds-p-around_medium slds-text-align_center">
+                    <h2 class="slds-text-heading_medium">Total Licenses</h2>
+                    <canvas lwc:dom="manual" class="chart-card" data-type="total" style="max-width: 150px; margin:auto;"></canvas>
+                    <div class="slds-text-heading_large">{totalLicenses}</div>
+                </div>
+            </div>
+
+            <!-- Used Licenses -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <div class="slds-box slds-p-around_medium slds-text-align_center used-license-card">
+                    <h2 class="slds-text-heading_medium">Used  Licenses</h2>
+                    <canvas lwc:dom="manual" class="chart-card" data-type="used" style="max-width: 150px; margin:auto;"></canvas>
+                    <div class="slds-text-heading_large">{usedLicenses}</div>
+                </div>
+            </div>
+
+            <!-- Remaining Licenses -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <div class="slds-box slds-p-around_medium slds-text-align_center">
+                    <h2 class="slds-text-heading_medium">Remaining Licenses</h2>
+                    <canvas lwc:dom="manual" class="chart-card" data-type="remaining" style="max-width: 150px; margin:auto;"></canvas>
+                    <div class="slds-text-heading_large">{remainingLicenses}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔹 Bottom Row: Inactive Licenses -->
+<div class="slds-grid slds-wrap bottom-card">
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-left_medium">
+        <div class="slds-box slds-p-around_medium slds-text-align_center inactive-license-card">
+            <h2 class="slds-text-heading_medium">Inactive Licenses</h2>
+            <div class="slds-text-heading_large">{inactiveLicenses}</div>
+            <hr class="slds-m-vertical_small"/>
+            <h3 class="slds-text-title">Top License by Usage</h3>
+            <div class="slds-text-heading_medium">{topLicenseTypeByUsage}</div>
+        </div>
+    </div>
+</div>
+
+
+
+
+        <!-- 🔹 License Type Filter -->
+        <div class="slds-m-around_medium">
+            <lightning-combobox
+                name="licenseType"
+                label="Filter by License Type"
+                value={selectedLicenseType}
+                placeholder="Select a License"
+                options={licenseOptions}
+                onchange={handleLicenseChange}>
+            </lightning-combobox>
+        </div>
+
+        <!-- 🔹 Export Button -->
+        <div class="slds-m-around_medium">
+            <lightning-button 
+                label="Export CSV" 
+                variant="brand" 
+                onclick={exportCSV}>
+            </lightning-button>
+        </div>
+
+        <!-- 🔹 Table -->
+        <div class="slds-m-top_large">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr>
+                        <th>License Name</th>
+                        <th>Total Licenses</th>
+                        <th class="highlight-header">Used Licenses</th>
+                        <th>Remaining Licenses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={filteredLicenseData} for:item="lic">
+                        <tr key={lic.licenseName}>
+                            <td>{lic.licenseName}</td>
+                            <td>{lic.totalLicenses}</td>
+                            <td class="highlight-used-cell">{lic.usedLicenses}</td>
+                            <td>{lic.remainingLicenses}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+    </lightning-card>
+</template>
